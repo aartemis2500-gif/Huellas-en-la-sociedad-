@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Conoce parte de tu impacto en el mundo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; color:#333; }
+        header { position:relative; width:100%; }
+        header img { width:100%; height:260px; object-fit:cover; }
+        header h1 { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#161414; font-size:42px; font-weight:bold; background:rgba(255,255,255,0.7); padding:10px 20px; border-radius:10px; }
+        .container { width:90%; max-width:1000px; margin:auto; padding:20px; }
+        h2 { color:#2f6d4f; border-left:6px solid #2f6d4f; padding-left:10px; }
+        .card { background:white; border-radius:10px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1); margin-bottom:20px; }
+        label { display:block; margin-bottom:5px; }
+        button { padding:10px 20px; font-size:18px; margin-bottom:20px; cursor:pointer; }
+        #resultadoCarbono, #resultadoHidrica, #resultadoSocial { font-weight:bold; margin-top:10px; }
+        .btn-info { background:#2f6d4f; color:white; border:none; border-radius:8px; }
+    </style>
+</head>
+<body>
+<header>
+    <img src="imágen cambio climático.jpg" alt="Banner inicio">
+    <h1>HUELLA DE CARBONO, HÍDRICA Y SOCIAL</h1>
+</header>
+<div class="container">
+    <div class="card">
+        <h2>Introducción</h2>
+    <p> Las huellas son formas de medir el impacto que nuestras acciones tienen en el planeta y en la sociedad:</p>
+<ul>
+  <li> Huella de carbono: mide la cantidad de gases de efecto invernadero que generamos con actividades como usar transporte, consumir energía o producir alimentos.</li>
+  <li> Huella hídrica: calcula el agua que usamos de manera directa (duchas, lavado, beber) e indirecta (fabricación de ropa, alimentos o productos).</li>
+  <li> Huella social: refleja cómo nuestras conductas afectan la convivencia y el bienestar de otros, ya sea en casa, en la escuela o en la comunidad.</li>
+</ul>
+    </div>
+
+    <!-- Botón para ir a la página de información -->
+    <div class="card">
+        <h2>La herencia que dejamos</h2>
+        <h3>¿Qués es la huella de carbono?</h3>
+        <button><a href="Huella de carbono info.html">Conoce más</a></button>
+        <h3>¿Qués es la huella hídrica?</h3>
+        <button><a href="Huella hídrica info.html">Conoce más</a></button>
+        <h3>¿Qués es la huella social?</h3>
+        <button><a href="Huella social info.html">Conoce más</a></button>
+
+    </div>
+
+    <!-- Encuesta de huella de carbono -->
+     <div class="card social-t">
+<h2> Huella de Carbono</h2>
+<button class="btn-info" onclick="calcularCarbono()">Calcular Huella de Carbono</button>
+<p id="resultadoCarbono"></p>
+        <div class="carbono"><p>1. ¿Con qué frecuencia utilizas transporte público?</p>
+            <label><input type="radio" name="p1" value="1"> Diario</label>
+            <label><input type="radio" name="p1" value="2"> 2-3 veces por semana</label>
+            <label><input type="radio" name="p1" value="3"> Solo fines de semana</label>
+            <label><input type="radio" name="p1" value="4"> Nunca</label>
+        </div>
+        <div class="carbono"><p>2. ¿Cuánto tiempo usas automóvil cada día?</p>
+            <label><input type="radio" name="p2" value="1"> Menos de 30 minutos</label>
+            <label><input type="radio" name="p2" value="2"> 30-60 minutos</label>
+            <label><input type="radio" name="p2" value="3"> 1-2 horas</label>
+            <label><input type="radio" name="p2" value="4"> Más de 2 horas</label>
+        </div>
+        <div class="carbono"><p>3. ¿Cuántas veces consumes carne por semana?</p>
+            <label><input type="radio" name="p3" value="1"> 0-1</label>
+            <label><input type="radio" name="p3" value="2"> 2-3</label>
+            <label><input type="radio" name="p3" value="3"> 4-6</label>
+            <label><input type="radio" name="p3" value="4"> Diario</label>
+        </div>
+        <div class="carbono"><p>4. ¿Usas aparatos electrónicos por más de 5 horas al día?</p>
+            <label><input type="radio" name="p4" value="1"> No</label>
+            <label><input type="radio" name="p4" value="3"> Sí</label>
+        </div>
+        <div class="carbono"><p>5. ¿A qué temperatura ajustas el aire acondicionado o calefacción?</p>
+            <label><input type="radio" name="p5" value="1"> 22-24°C</label>
+            <label><input type="radio" name="p5" value="2"> 25-27°C</label>
+            <label><input type="radio" name="p5" value="4"> Menos de 22°C</label>
+        </div>
+        <div class="carbono"><p>6. ¿Cuántas compras de ropa haces al mes?</p>
+            <label><input type="radio" name="p6" value="1"> 0-1</label>
+            <label><input type="radio" name="p6" value="2"> 2-3</label>
+            <label><input type="radio" name="p6" value="4"> 4 o más</label>
+        </div>
+        <div class="carbono"><p>7. ¿Reusas productos en casa?</p>
+            <label><input type="radio" name="p7" value="1"> Siempre</label>
+            <label><input type="radio" name="p7" value="2"> A veces</label>
+            <label><input type="radio" name="p7" value="4"> Nunca</label>
+        </div>
+        <div class="carbono"><p>8. ¿Qué tipo de focos utilizas?</p>
+            <label><input type="radio" name="p8" value="1"> LED</label>
+            <label><input type="radio" name="p8" value="2"> Ahorradores</label>
+            <label><input type="radio" name="p8" value="4"> Incandescentes</label>
+        </div>
+        <div class="carbono"><p>9. ¿Cuántas horas al día permanecen luces encendidas en tu casa?</p>
+            <label><input type="radio" name="p9" value="1"> 1-2 horas</label>
+            <label><input type="radio" name="p9" value="2"> 3-4 horas</label>
+            <label><input type="radio" name="p9" value="4"> Más de 5 horas</label>
+        </div>
+        <div class="carbono"><p>10. ¿Qué tan seguido usas bolsas reutilizables (tela) al hacer compras?</p>
+            <label><input type="radio" name="p10" value="1"> Siempre</label>
+            <label><input type="radio" name="p10" value="2"> A veces</label>
+            <label><input type="radio" name="p10" value="3"> Nunca</label>
+        </div>
+    </div>
+
+    <!-- Encuesta de huella hídrica -->
+   <div class="card social-t">
+<h2> Huella Hídrica</h2>
+<button class="btn-info" onclick="calcularHídrica()">Calcular Huella Hídrica</button>
+<p id="resultadoHídrica"></p>
+        <div class="hidrica"><p>1. ¿Cuánto dura tu ducha?</p>
+            <label><input type="radio" name="h1" value="1"> Menos de 5 minutos</label>
+            <label><input type="radio" name="h1" value="2"> 5-10 minutos</label>
+            <label><input type="radio" name="h1" value="4"> Más de 10 minutos</label>
+        </div>
+        <div class="hidrica"><p>2. ¿Cierras la llave al lavarte los dientes?</p>
+            <label><input type="radio" name="h2" value="1"> Siempre</label>
+            <label><input type="radio" name="h1" value="2"> A veces</label>
+            <label><input type="radio" name="h1" value="4"> Nunca</label>
+        </div>
+         <div class="hidrica"><p>3. ¿Cuántas veces por semana lavas la ropa?</p>
+            <label><input type="radio" name="h1" value="1"> 1-2</label>
+            <label><input type="radio" name="h1" value="2"> 3-4</label>
+            <label><input type="radio" name="h1" value="4"> Más de 4</label>
+         </div>   
+        <div class="hidrica"><p>4. ¿Tú lavadora es de bajo consumo?</p>
+            <label><input type="radio" name="h1" value="1"> Si</label>
+            <label><input type="radio" name="h1" value="3"> No</label>
+        </div>
+         <div class="hidrica"><p>5. ¿Cuántos litros de agua bebes al día?</p>
+            <label><input type="radio" name="h1" value="1"> 1-2L</label>
+            <label><input type="radio" name="h1" value="2"> 2-3L</label>
+            <label><input type="radio" name="h1" value="3"> Más de 3L</label>
+         </div> 
+          <div class="hidrica"><p>6. ¿Cuánto tardas en lavar trastes?</p>
+            <label><input type="radio" name="h1" value="1"> Menos de 30 minutos</label>
+            <label><input type="radio" name="h1" value="2"> 30-45 minutos</label>
+            <label><input type="radio" name="h1" value="4"> 1 hora</label>
+         </div> 
+          <div class="hidrica"><p>7. ¿Con qué frecuencia consumes productos que requieren mucha agua (carne, lácteos, almidones)?</p>
+            <label><input type="radio" name="h1" value="1"> Muy poco</label>
+            <label><input type="radio" name="h1" value="2"> Moderado</label>
+            <label><input type="radio" name="h1" value="4"> Mucho</label>
+         </div> 
+          <div class="hidrica"><p>8. ¿Qué tan seguido riegas plantas o jardín?</p>
+            <label><input type="radio" name="h1" value="1"> Casi nunca</label>
+            <label><input type="radio" name="h1" value="2"> 1-3</label>
+            <label><input type="radio" name="h1" value="4"> Diario</label>
+         </div> 
+          <div class="hidrica"><p>9. ¿Cómo lavas tu auto?</p>
+            <label><input type="radio" name="h1" value="1"> Autolavado</label>
+            <label><input type="radio" name="h1" value="2"> Con cubeta</label>
+            <label><input type="radio" name="h1" value="4"> Con manguera</label>
+         </div> 
+          <div class="hidrica"><p>10. ¿Tienes fugas en casa?</p>
+            <label><input type="radio" name="h1" value="1"> No</label>
+            <label><input type="radio" name="h1" value="2"> Sí, una</label>
+            <label><input type="radio" name="h1" value="4"> Varias</label>
+         </div> 
+<!-- ENCUESTA HUELLA SOCIAL -->
+<div class="card social-t">
+<h2> Huella Social</h2>
+<button class="btn-info" onclick="calcularSocial()">Calcular Huella Social</button>
+<p id="resultadoSocial"></p>
+
+<div class="social"><p>1. ¿Respetas a las personas aunque piensen diferente a ti?</p>
+<label><input type="radio" name="s1" value="1"> Siempre</label>
+<label><input type="radio" name="s1" value="2"> A veces</label>
+<label><input type="radio" name="s1" value="4"> Nunca</label></div>
+
+<div class="social"><p>2. ¿Ayudas en las tareas de casa?</p>
+<label><input type="radio" name="s2" value="1"> Siempre</label>
+<label><input type="radio" name="s2" value="2"> A veces</label>
+<label><input type="radio" name="s2" value="4"> Nunca</label></div>
+
+<div class="social"><p>3. ¿Escuchas con atención cuando alguien habla?</p>
+<label><input type="radio" name="s3" value="1"> Siempre</label>
+<label><input type="radio" name="s3" value="2"> A veces</label>
+<label><input type="radio" name="s3" value="4"> Nunca</label></div>
+
+<div class="social"><p>4. ¿Respetas las reglas en la escuela o comunidad?</p>
+<label><input type="radio" name="s4" value="1"> Siempre</label>
+<label><input type="radio" name="s4" value="2"> A veces</label>
+<label><input type="radio" name="s4" value="4"> Nunca</label></div>
+
+<div class="social"><p>5. ¿Evitas insultar o burlarte de otras personas?</p>
+<label><input type="radio" name="s5" value="1"> Siempre</label>
+<label><input type="radio" name="s5" value="2"> A veces</label>
+<label><input type="radio" name="s5" value="4"> Nunca</label></div>
+
+<div class="social"><p>6. ¿Compartes y trabajas en equipo?</p>
+<label><input type="radio" name="s6" value="1"> Siempre</label>
+<label><input type="radio" name="s6" value="2"> A veces</label>
+<label><input type="radio" name="s6" value="4"> Nunca</label></div>
+
+<div class="social"><p>7. ¿Ayudas a alguien cuando lo necesita?</p>
+<label><input type="radio" name="s7" value="1"> Siempre</label>
+<label><input type="radio" name="s7" value="2"> A veces</label>
+<label><input type="radio" name="s7" value="4"> Nunca</label></div>
+
+<div class="social"><p>8. ¿Cuidas los espacios públicos?</p>
+<label><input type="radio" name="s8" value="1"> Siempre</label>
+<label><input type="radio" name="s8" value="2"> A veces</label>
+<label><input type="radio" name="s8" value="4"> Nunca</label></div>
+
+<div class="social"><p>9. ¿Resuelves conflictos hablando y no con violencia?</p>
+<label><input type="radio" name="s9" value="1"> Siempre</label>
+<label><input type="radio" name="s9" value="2"> A veces</label>
+<label><input type="radio" name="s9" value="4"> Nunca</label></div>
+
+<div class="social"><p>10. ¿Incluyes a otras personas en juegos o actividades?</p>
+<label><input type="radio" name="s10" value="1"> Siempre</label>
+<label><input type="radio" name="s10" value="2"> A veces</label>
+<label><input type="radio" name="s10" value="4"> Nunca</label></div>
+</div>
+
+
+
+<script>
+    // Utilidad para sumar radios seleccionados dentro de un bloque
+    function sumarSeleccion(selectorBloque) {
+        let total = 0;
+        document.querySelectorAll(selectorBloque).forEach(bloque => {
+            const sel = bloque.querySelector('input[type="radio"]:checked');
+            if (sel) total += parseInt(sel.value, 10);
+        });
+        return total;
+    }
+
+    function calcularCarbono() {
+        const total = sumarSeleccion('.carbono');
+        const salida = document.getElementById('resultadoCarbono');
+        salida.textContent = (total > 0)
+            ? 'Tu puntaje de huella de carbono es: ' + total
+            : 'Selecciona opciones para calcular tu huella de carbono.';
+    }
+
+    function calcularHidrica() {
+        const total = sumarSeleccion('.hidrica');
+        const salida = document.getElementById('resultadoHidrica');
+        salida.textContent = (total > 0)
+            ? 'Tu puntaje de huella hídrica es: ' + total
+            : 'Selecciona opciones para calcular tu huella hídrica.';
+    }
+
+   function calcularSocial() {
+        const total = sumarSeleccion('.social');
+        const salida = document.getElementById('resultadoSocial');
+        salida.textContent = (total > 0)
+            ? 'Tu puntaje de huella hídrica es: ' + total
+            : 'Selecciona opciones para calcular tu huella social.';
+    }
+</script> 
+</body>
+</html>
+
+        
